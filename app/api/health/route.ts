@@ -12,16 +12,19 @@ export async function GET() {
   const modelConfigured =
     provider === "local"
       ? Boolean(process.env.ORION_LOCAL_MODEL_NAME)
-      : Boolean(
-          process.env.ORION_MODEL_BASE_URL &&
-          process.env.ORION_MODEL_API_KEY &&
-          process.env.ORION_MODEL_NAME,
-        );
+      : provider === "external"
+        ? Boolean(
+            process.env.ORION_MODEL_BASE_URL &&
+            process.env.ORION_MODEL_API_KEY &&
+            process.env.ORION_MODEL_NAME,
+          )
+        : false;
 
   return NextResponse.json({
     service: "ORION AI",
     status: "ok",
-    core: "configured",
+    readiness: modelConfigured && supabaseConfigured ? "ready" : "setup_required",
+    core: modelConfigured ? "configured" : "awaiting_provider",
     provider,
     modelConfigured,
     supabaseConfigured,
