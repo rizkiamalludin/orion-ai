@@ -86,7 +86,7 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: next.map(({ role, content }) => ({ role, content })),
+          messages: next.slice(-40).map(({ role, content }) => ({ role, content })),
           conversationId,
         }),
       });
