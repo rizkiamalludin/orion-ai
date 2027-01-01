@@ -123,7 +123,7 @@ export default function Home() {
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <div className="side-top">
           <a className="brand" href="#" onClick={(e) => { e.preventDefault(); reset(); }}>
-            <span className="brand-mark"><Sparkles size={19} strokeWidth={1.8} /></span><span>ORION</span>
+            <span className="brand-mark"><Image src="/icon.svg" alt="" width={34} height={34} priority /></span><span>ORION</span>
           </a>
           <button className="icon-button mobile-close" onClick={() => setSidebarOpen(false)} aria-label="Tutup menu"><X size={18} /></button>
         </div>
@@ -147,9 +147,9 @@ export default function Home() {
         </div>
         <div className="side-bottom">
           <div className="profile">
-            <div className="avatar">A</div><div className="profile-copy"><strong>ORION Workspace</strong><small>Personal space</small></div><Settings2 size={16} className="profile-settings" />
+            <div className="avatar">O</div><div className="profile-copy"><strong>ORION Workspace</strong><small>Personal space</small></div><Settings2 size={16} className="profile-settings" />
           </div>
-          <div className="side-version">ORION PREVIEW <span>v0.1</span></div>
+          <div className="side-version">ORION CHAT <span>v1.0 BETA</span></div>
         </div>
       </aside>
       {sidebarOpen && <button className="scrim" aria-label="Tutup menu" onClick={() => setSidebarOpen(false)} />}
@@ -162,7 +162,7 @@ export default function Home() {
           {messages.length === 0 ? (
             <div className="welcome">
               <div className="eyebrow"><span className="eyebrow-line" /> INTELLIGENCE, IN MOTION <span className="eyebrow-line" /></div>
-              <div className="hero-symbol"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><Atom size={35} strokeWidth={1.1} /></div>
+              <div className="hero-symbol"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><Image src="/icon.svg" alt="Logo ORION" width={48} height={48} priority /></div>
               <h1>Ide besar dimulai<br /><span>dari satu pertanyaan.</span></h1>
               <p className="welcome-copy">Ruang berpikir untuk mengeksplorasi ide, memahami hal baru,<br className="desktop-break" /> dan mengubah rasa ingin tahu menjadi sesuatu yang nyata.</p>
               <div className="starter-grid">{starters.map((item) => <button className="starter-card" key={item.title} onClick={() => { setInput(item.title + ": "); inputRef.current?.focus(); }}><span className="starter-icon">{item.icon}</span><span className="starter-text"><strong>{item.title}</strong><small>{item.detail}</small></span><ArrowUp size={15} className="starter-arrow" /></button>)}</div>
