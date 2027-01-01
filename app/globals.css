@@ -109,3 +109,15 @@ button{color:inherit;cursor:pointer}
 .history-empty{padding:8px 10px;color:#6f796c;font-size:10px;line-height:1.5}
 .history-item{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:9px 10px;border:1px solid transparent;border-radius:7px;background:transparent;color:#a7afa4;font-size:11px}
 .history-item:hover,.history-item.selected{background:#222a21;border-color:#303b2d;color:#e5ebdf}
+
+
+/* ORION v1 visual refinements */
+.brand-mark{width:34px;height:34px;border:0;border-radius:10px;background:transparent;overflow:hidden}
+.brand-mark img{display:block;width:34px;height:34px;object-fit:contain}
+.hero-symbol{border-color:#46563d;background:radial-gradient(circle,#293922 0%,#182019 72%);box-shadow:0 0 60px #b8ed5b12}
+.hero-symbol img{position:relative;z-index:1;filter:drop-shadow(0 3px 12px #c5f36b22)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.history-list,.conversation{scrollbar-width:thin;scrollbar-color:#46523f transparent}
+.message-body p{line-height:1.85}
+.starter-card:focus-visible,.new-chat:focus-visible,.nav-item:focus-visible,.send-button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:760px){.brand-mark,.brand-mark img{width:32px;height:32px}.hero-symbol{margin-bottom:23px}}
