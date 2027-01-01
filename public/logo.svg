@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-labelledby="title">
   <title id="title">ORION AI</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20352b"/><stop offset="1" stop-color="#101813"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d58d"/><stop offset="1" stop-color="#b8e77a"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1B304D"/><stop offset="1" stop-color="#0B1220"/></linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B9D7FF"/><stop offset="1" stop-color="#69A5F2"/></linearGradient>
   </defs>
   <g transform="translate(2 2)">
-    <rect width="60" height="60" rx="18" fill="url(#bg)" stroke="#526b50"/>
-    <circle cx="30" cy="30" r="21" fill="none" stroke="#789071" stroke-opacity=".7"/>
-    <ellipse cx="30" cy="30" rx="26" ry="9" transform="rotate(-34 30 30)" fill="none" stroke="#c5d99f" stroke-opacity=".65"/>
-    <path d="M30 10 34.8 25.2 50 30 34.8 34.8 30 50 25.2 34.8 10 30 25.2 25.2Z" fill="url(#gold)" stroke="#f8e8b9"/>
-    <circle cx="30" cy="30" r="3.1" fill="#17231b"/>
-    <circle cx="46" cy="14" r="2" fill="#f3d58d"/>
+    <rect width="60" height="60" rx="18" fill="url(#tile)" stroke="#45658D"/>
+    <circle cx="30" cy="30" r="21" fill="none" stroke="#8AB4F8" stroke-opacity=".48"/>
+    <ellipse cx="30" cy="30" rx="26" ry="9" transform="rotate(-34 30 30)" fill="none" stroke="#A9C8F1" stroke-opacity=".75"/>
+    <path d="M30 10 34.8 25.2 50 30 34.8 34.8 30 50 25.2 34.8 10 30 25.2 25.2Z" fill="url(#core)" stroke="#EAF3FF"/>
+    <circle cx="30" cy="30" r="3.1" fill="#102039"/>
+    <circle cx="46" cy="14" r="2" fill="#38C6B5"/>
   </g>
-  <text x="76" y="34" fill="#f1f4ed" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" letter-spacing="3">ORION</text>
-  <text x="78" y="51" fill="#aab99f" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="600" letter-spacing="3.1">ARTIFICIAL INTELLIGENCE</text>
+  <text x="76" y="34" fill="#EAF0F8" font-family="Arial,Helvetica,sans-serif" font-size="29" font-weight="700" letter-spacing="3">ORION</text>
+  <text x="78" y="51" fill="#A9B7CA" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="600" letter-spacing="3.1">ARTIFICIAL INTELLIGENCE</text>
 </svg>
