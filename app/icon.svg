@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ORION">
   <defs>
-    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#263725"/>
-      <stop offset="1" stop-color="#0b120d"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B304D"/>
+      <stop offset="1" stop-color="#0B1220"/>
     </linearGradient>
-    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f4dfa4"/>
-      <stop offset="1" stop-color="#bde979"/>
+    <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9D7FF"/>
+      <stop offset="1" stop-color="#69A5F2"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#night)"/>
-  <circle cx="32" cy="32" r="21" fill="none" stroke="#9db48b" stroke-opacity=".48" stroke-width="1.2"/>
-  <ellipse cx="32" cy="32" rx="27" ry="10.5" transform="rotate(-38 32 32)" fill="none" stroke="#d4e5b7" stroke-opacity=".7" stroke-width="1.4"/>
-  <path d="M32 12.5 36.8 27.2 51.5 32 36.8 36.8 32 51.5 27.2 36.8 12.5 32 27.2 27.2Z" fill="url(#light)" stroke="#fff0c7" stroke-width=".8"/>
-  <circle cx="32" cy="32" r="3.1" fill="#172218"/>
-  <circle cx="48.5" cy="16.5" r="2.1" fill="#f4dfa4"/>
+  <rect width="64" height="64" rx="18" fill="url(#tile)" stroke="#45658D" stroke-width="1"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#8AB4F8" stroke-opacity=".38" stroke-width="1.2"/>
+  <ellipse cx="32" cy="32" rx="27" ry="10.5" transform="rotate(-38 32 32)" fill="none" stroke="#A9C8F1" stroke-opacity=".78" stroke-width="1.4"/>
+  <path d="M32 12.5 36.8 27.2 51.5 32 36.8 36.8 32 51.5 27.2 36.8 12.5 32 27.2 27.2Z" fill="url(#core)" stroke="#EAF3FF" stroke-width=".8"/>
+  <circle cx="32" cy="32" r="3.1" fill="#102039"/>
+  <circle cx="48.5" cy="16.5" r="2.1" fill="#38C6B5"/>
 </svg>
