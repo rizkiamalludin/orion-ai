@@ -27,6 +27,15 @@ export default function Home() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("orion-theme");
+    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("orion-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
     const element = bottomRef.current;
     if (element && typeof element.scrollIntoView === "function") {
       element.scrollIntoView({ behavior: "smooth", block: "end" });
