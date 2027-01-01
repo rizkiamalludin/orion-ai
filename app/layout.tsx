@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ORION AI — Think Beyond the Possible",
-  description: "Asisten AI untuk belajar, berpikir, riset, dan berkarya.",
+  title: "ORION AI — Personal AI Chatbot",
+  description: "Chatbot AI pribadi untuk belajar, berpikir, dan mengembangkan ide.",
   icons: { icon: "/icon.svg" },
 };
 
