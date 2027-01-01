@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUp, Atom, ChevronDown, Command, Menu, MessageSquare, Plus, Settings2, Sparkles, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Command, Menu, MessageSquare, Plus, Settings2, Sparkles, X } from "lucide-react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
 type Conversation = { id: string; title: string; updated_at: string };
