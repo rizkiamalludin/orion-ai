@@ -16,4 +16,4 @@ export type ModelResult = {
   usage?: ModelUsage;
 };
 
-export type ModelProviderName = "external" | "local";
+export type ModelProviderName = "external" | "local" | "make";
