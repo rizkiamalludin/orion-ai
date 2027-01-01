@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowUp, ChevronDown, Command, Menu, MessageSquare, Plus, Settings2, Sparkles, X } from "lucide-react";
+import { ArrowUp, ChevronDown, Command, Menu, MessageSquare, Moon, Plus, Settings2, Sparkles, Sun, X } from "lucide-react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
 type Conversation = { id: string; title: string; updated_at: string };
@@ -21,7 +21,7 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);\n  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [error, setError] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -120,7 +120,7 @@ export default function Home() {
   }
 
   return (
-    <main className="shell">
+    <main className={`shell ${theme === "light" ? "theme-light" : ""}`}>
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
         <div className="side-top">
           <a className="brand" href="#" onClick={(e) => { e.preventDefault(); reset(); }}>
@@ -157,7 +157,7 @@ export default function Home() {
       <section className="main-panel">
         <header className="topbar">
           <div className="top-left"><button className="icon-button mobile-menu" onClick={() => setSidebarOpen(true)} aria-label="Buka menu"><Menu size={19} /></button><span className="workspace-label">Workspace</span><span className="crumb">/</span><span className="current-page">New chat</span><ChevronDown size={14} className="muted-icon" /></div>
-          <div className="top-right"><span className="status-indicator" /> <span>ORION AI</span><a className="top-avatar" href="/login" aria-label="Masuk ke akun">A</a></div>
+          <div className="top-right"><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap"} title={theme === "dark" ? "Tema terang" : "Tema gelap"}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button><span className="status-indicator" /> <span>ORION AI</span><a className="top-avatar" href="/login" aria-label="Masuk ke akun">A</a></div>
         </header>
         <div className={`conversation ${messages.length ? "has-messages" : ""}`}>
           {messages.length === 0 ? (
