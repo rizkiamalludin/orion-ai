@@ -1,6 +1,6 @@
 # ORION AI
 
-ORION AI is a single-assistant web application built with Next.js App Router, React 19, TypeScript, and Tailwind CSS v4. Its TypeScript Core Engine supports external OpenAI-compatible providers and local Ollama models through a shared adapter interface.
+ORION AI is a single-assistant web application built with Next.js App Router, React 19, TypeScript, and Tailwind CSS v4. Its TypeScript Core Engine supports external OpenAI-compatible providers, local Ollama models, and a hybrid local-first provider with Cloudflare Workers AI fallback.
 
 ## Requirements
 
@@ -27,18 +27,29 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
 
-Choose one model provider.
+### Hybrid local-first AI (recommended)
 
-External OpenAI-compatible API:
+The hybrid provider tries laptop-hosted Ollama first. If the local endpoint is unavailable or returns an error, ORION falls back to Cloudflare Workers AI.
 
 ```env
-ORION_MODEL_PROVIDER=external
-ORION_MODEL_BASE_URL=
-ORION_MODEL_API_KEY=
-ORION_MODEL_NAME=
+ORION_MODEL_PROVIDER=hybrid
+
+# Ollama endpoint; when hosted on your laptop, use the secure bridge tunnel URL.
+ORION_LOCAL_MODEL_URL=https://YOUR-TUNNEL-HOSTNAME
+ORION_LOCAL_MODEL_NAME=YOUR_OLLAMA_MODEL_NAME
+ORION_LOCAL_BRIDGE_TOKEN=YOUR_PRIVATE_BRIDGE_TOKEN
+
+# Cloudflare Workers AI fallback
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_AI_MODEL=@cf/google/gemma-4-26b-a4b-it
 ```
 
-Local Ollama on the same machine as the Next.js server:
+The default fallback model is `@cf/google/gemma-4-26b-a4b-it`. Confirm current free-plan availability and model limits in the Cloudflare model catalog before changing it. Workers AI's Free plan currently includes 10,000 Neurons per day; usage above that limit fails on the Free plan. Some models require a paid plan.
+
+Create a Cloudflare API token scoped to the intended account with **Workers AI - Read** and **Workers AI - Edit** permissions. Keep `CLOUDFLARE_API_TOKEN` server-side in Vercel; never expose it through a `NEXT_PUBLIC_` variable, commit it, or paste it into chat.
+
+### Local Ollama only
 
 ```env
 ORION_MODEL_PROVIDER=local
@@ -46,7 +57,14 @@ ORION_LOCAL_MODEL_URL=http://127.0.0.1:11434
 ORION_LOCAL_MODEL_NAME=
 ```
 
-Provider secrets must remain server-side. Never prefix them with NEXT_PUBLIC_, commit them, or expose a Supabase service-role key to the browser.
+### External OpenAI-compatible provider
+
+```env
+ORION_MODEL_PROVIDER=external
+ORION_MODEL_BASE_URL=
+ORION_MODEL_API_KEY=
+ORION_MODEL_NAME=
+```
 
 ## Use a laptop-hosted Ollama model from the internet
 
@@ -76,16 +94,8 @@ Vercel cannot reach `127.0.0.1` on your laptop. For laptop + internet access, ru
 
    Copy the HTTPS hostname printed by cloudflared. The temporary hostname can change when the tunnel restarts. For continuous use, configure a named Cloudflare Tunnel and a stable hostname.
 
-5. In Vercel project environment variables, set these server-side values for Preview (and Production only when explicitly ready):
-
-   ```env
-   ORION_MODEL_PROVIDER=local
-   ORION_LOCAL_MODEL_URL=https://YOUR-TUNNEL-HOSTNAME
-   ORION_LOCAL_MODEL_NAME=YOUR_OLLAMA_MODEL_NAME
-   ORION_LOCAL_BRIDGE_TOKEN=THE_SAME_PRIVATE_TOKEN
-   ```
-
-6. Redeploy the Preview environment. Keep the laptop awake, Ollama running, and the tunnel running while using the website. If the laptop sleeps or disconnects, the local model will be unavailable.
+5. In Vercel project environment variables, set the local endpoint and bridge token as server-side values. Do not use `NEXT_PUBLIC_` variables.
+6. Keep the laptop awake, Ollama running, and the tunnel running while using the local model. When the laptop sleeps or disconnects, hybrid mode automatically attempts Cloudflare Workers AI instead.
 
 The bridge token must be kept private on both the laptop and Vercel. Never place it in browser code, a `NEXT_PUBLIC_` variable, a committed file, or a chat message. The bridge's `/health` endpoint reports only bridge process status; it does not prove the model is loaded.
 
