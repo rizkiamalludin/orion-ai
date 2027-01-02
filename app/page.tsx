@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { createSupabaseBrowserClient } from "@/database/supabase/browser";
 import { ArrowUp, ChevronDown, Command, Menu, MessageSquare, Moon, Plus, Settings2, Sparkles, Sun, X } from "lucide-react";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
@@ -24,6 +25,7 @@ export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [error, setError] = useState("");
+  const [authReady, setAuthReady] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -43,7 +45,32 @@ export default function Home() {
     }
   }, [messages, busy]);
 
+  useEffect(() => {
+    let active = true;
+
+    async function initializeGuestSession() {
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const { data, error: userError } = await supabase.auth.getUser();
+        if (userError) throw userError;
+
+        if (!data.user) {
+          const { error: anonymousError } = await supabase.auth.signInAnonymously();
+          if (anonymousError) throw anonymousError;
+        }
+
+        if (active) setAuthReady(true);
+      } catch {
+        if (active) setError("Mode Guest belum aktif. Administrator perlu mengaktifkan Anonymous Sign-Ins di Supabase.");
+      }
+    }
+
+    void initializeGuestSession();
+    return () => { active = false; };
+  }, []);
+
   const loadConversations = useCallback(async () => {
+    if (!authReady) return;
     try {
       const response = await fetch("/api/conversations", { cache: "no-store" });
       if (!response.ok) {
@@ -55,11 +82,11 @@ export default function Home() {
     } catch {
       setConversations([]);
     }
-  }, []);
+  }, [authReady]);
 
   useEffect(() => {
-    void loadConversations();
-  }, [loadConversations]);
+    if (authReady) void loadConversations();
+  }, [authReady, loadConversations]);
 
   async function openConversation(id: string) {
     setError("");
@@ -86,7 +113,7 @@ export default function Home() {
 
   async function send(text = input) {
     const value = text.trim();
-    if (!value || busy) return;
+    if (!value || busy || !authReady) return;
     const next: Message[] = [...messages, { id: crypto.randomUUID(), role: "user", content: value }];
     setMessages(next);
     setInput("");
@@ -190,7 +217,7 @@ export default function Home() {
           {error && <div className="error-message">{error}{error.includes("masuk") && <> <a href="/login">Masuk ke akun</a></>}</div>}
           <form className="composer" onSubmit={submit}>
             <textarea ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(); } }} placeholder="Tanyakan apa saja kepada ORION..." rows={1} maxLength={12000} aria-label="Tulis pesan" />
-            <div className="composer-bottom"><span className="composer-hint"><Command size={12} /> Enter untuk kirim <span className="hint-divider">·</span> Shift + Enter untuk baris baru</span><button className="send-button" type="submit" disabled={!input.trim() || busy} aria-label="Kirim pesan">{busy ? <span className="button-loader" /> : <ArrowUp size={18} />}</button></div>
+            <div className="composer-bottom"><span className="composer-hint"><Command size={12} /> Enter untuk kirim <span className="hint-divider">·</span> Shift + Enter untuk baris baru</span><button className="send-button" type="submit" disabled={!input.trim() || busy || !authReady} aria-label="Kirim pesan">{busy ? <span className="button-loader" /> : <ArrowUp size={18} />}</button></div>
           </form>
           <p className="disclaimer">ORION AI dapat membuat kesalahan. Periksa kembali informasi penting.</p>
         </div>
