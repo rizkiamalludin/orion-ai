@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "local-bridge": "node scripts/orion-local-bridge.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.2",
