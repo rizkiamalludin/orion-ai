@@ -13,6 +13,7 @@ import { createSupabaseServerClient } from "@/database/supabase/server";
 import type { UserMemory } from "@/memory/memory-manager";
 
 export const runtime = "nodejs";
+export const maxDuration = 180;
 
 export async function POST(request: Request) {
   let body: unknown;
