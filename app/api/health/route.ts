@@ -35,7 +35,8 @@ export async function GET() {
   if (provider === "local") {
     modelConfigured = localConfigured;
   } else if (provider === "hybrid") {
-    modelConfigured = localConfigured && cloudflareConfigured;
+    // The local model is optional in hybrid mode; Cloudflare is the required fallback.
+    modelConfigured = cloudflareConfigured;
   } else if (provider === "external") {
     modelConfigured = Boolean(
       process.env.ORION_MODEL_BASE_URL &&
@@ -53,7 +54,7 @@ export async function GET() {
     modelConfigured,
     supabaseConfigured,
     localConnection: provider === "local" || provider === "hybrid"
-      ? localConfigured ? "configured_not_connectivity_tested" : "setup_required"
+      ? localConfigured ? "configured_not_connectivity_tested" : provider === "hybrid" ? "optional_not_configured" : "setup_required"
       : null,
     cloudflareFallback: provider === "hybrid"
       ? cloudflareConfigured ? "configured_not_connectivity_tested" : "setup_required"
