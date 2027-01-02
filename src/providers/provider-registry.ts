@@ -49,7 +49,7 @@ export function getModelProvider(): ModelProvider {
   }
 
   if (selected === "hybrid") {
-    return new HybridProvider(getLocalProvider(), getCloudflareProvider());
+    return new HybridProvider(getLocalProvider, getCloudflareProvider);
   }
 
   if (selected === "external") {
