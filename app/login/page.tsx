@@ -1,40 +1,35 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/database/supabase/browser";
 
+type OAuthProvider = "google" | "apple";
+
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState<OAuthProvider | null>(null);
   const [error, setError] = useState("");
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setNotice("");
+  async function continueWith(provider: OAuthProvider) {
+    setBusy(provider);
     setError("");
 
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: authError } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (userError) throw userError;
 
-      if (authError) throw authError;
-      setNotice("Tautan masuk telah dikirim jika alamat email dapat menerima pesan.");
+      const redirectTo = `${window.location.origin}/auth/callback?next=/`;
+      const result = userData.user?.is_anonymous
+        ? await supabase.auth.linkIdentity({ provider, options: { redirectTo } })
+        : await supabase.auth.signInWithOAuth({ provider, options: { redirectTo } });
+
+      if (result.error) throw result.error;
+      if (result.data.url) window.location.assign(result.data.url);
+      else throw new Error("URL autentikasi tidak diterima dari penyedia.");
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Permintaan masuk gagal. Periksa konfigurasi Supabase.",
-      );
-    } finally {
-      setBusy(false);
+      setError(cause instanceof Error ? cause.message : "Login gagal. Periksa konfigurasi OAuth.");
+      setBusy(null);
     }
   }
 
@@ -43,26 +38,20 @@ export default function LoginPage() {
       <section className="login-card">
         <Link href="/" className="login-brand">ORION AI</Link>
         <h1>Masuk ke ORION</h1>
-        <p>Gunakan email untuk menerima tautan masuk yang aman.</p>
-        <form onSubmit={submit}>
-          <label htmlFor="email">Alamat email</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={254}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="nama@email.com"
-          />
-          <button type="submit" disabled={busy || !email.trim()}>
-            {busy ? "Mengirim..." : "Kirim tautan masuk"}
+        <p>Login bersifat opsional. Gunakan Google atau Apple untuk menyimpan akses akun dan menyinkronkan percakapan.</p>
+        <div className="oauth-actions">
+          <button className="oauth-button" type="button" onClick={() => void continueWith("google")} disabled={busy !== null}>
+            <span className="oauth-google-mark" aria-hidden="true">G</span>
+            {busy === "google" ? "Menghubungkan Google..." : "Lanjutkan dengan Google"}
           </button>
-        </form>
-        {notice && <p role="status">{notice}</p>}
+          <button className="oauth-button" type="button" onClick={() => void continueWith("apple")} disabled={busy !== null}>
+            <span className="oauth-apple-mark" aria-hidden="true">●</span>
+            {busy === "apple" ? "Menghubungkan Apple..." : "Lanjutkan dengan Apple"}
+          </button>
+        </div>
         {error && <p role="alert">{error}</p>}
-        <Link href="/">Kembali ke beranda</Link>
+        <p className="login-privacy">Kamu tetap bisa menggunakan ORION tanpa login. Login dari mode Guest akan menghubungkan akun agar riwayat percakapan tetap terbawa.</p>
+        <Link href="/">Lanjutkan tanpa login</Link>
       </section>
     </main>
   );
