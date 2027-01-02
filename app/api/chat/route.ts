@@ -127,6 +127,10 @@ export async function POST(request: Request) {
     );
   }
 
+  const actualProvider = result.model.startsWith("@cf/") ? "cloudflare" :
+    process.env.ORION_MODEL_PROVIDER === "hybrid" ? "local" :
+    process.env.ORION_MODEL_PROVIDER ?? "external";
+
   try {
     await insertMessage(supabase, {
       conversationId,
@@ -141,7 +145,7 @@ export async function POST(request: Request) {
     await insertUsageLog(supabase, {
       userId,
       conversationId,
-      provider: process.env.ORION_MODEL_PROVIDER ?? "external",
+      provider: actualProvider,
       model: result.model,
       inputTokens: result.usage?.inputTokens,
       outputTokens: result.usage?.outputTokens,
@@ -157,6 +161,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     reply: result.content,
     model: result.model,
+    provider: actualProvider,
     usage: result.usage ?? null,
     conversationId,
   });
