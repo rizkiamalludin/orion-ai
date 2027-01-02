@@ -32,7 +32,7 @@ export class OllamaProvider implements ModelProvider {
     let response: Response;
     try {
       response = await fetch(
-        `${this.baseUrl.replace(/\\/+$/, "")}/api/chat`,
+        new URL("/api/chat", this.baseUrl).toString(),
         {
           method: "POST",
           headers,
